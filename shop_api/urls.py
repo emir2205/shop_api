@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 from product import views
 
 urlpatterns = [
@@ -14,4 +14,5 @@ urlpatterns = [
 
     path('api/v1/reviews/', views.review_list_api_view),
     path('api/v1/reviews/<int:id>/', views.review_detail_api_view),
+    path('api/v1/users/', include('users.urls')),
 ]
